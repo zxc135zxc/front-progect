@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>京东 · 综合电商首页</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- 京东式顶部灰色快捷栏 -->
+  <div class="shortcut">
+    <div class="shortcut-inner">
+      <div class="sc-left">
+        <span>📍 送货至 <a href="#" onclick="return false;">北京</a></span>
+        <span class="sc-sep">·</span>
+        <a class="sc-login" id="scLogin" href="#">你好，请登录</a>
+        <a class="sc-reg" id="scReg" href="#">免费注册</a>
+      </div>
+      <div class="sc-right">
+        <a href="#" onclick="return false;">我的订单</a><i>|</i>
+        <a href="#" onclick="return false;">我的京东 ▾</a><i>|</i>
+        <a href="#" onclick="return false;">京东会员</a><i>|</i>
+        <a href="#" onclick="return false;">企业采购</a><i>|</i>
+        <a href="#" onclick="return false;">客户服务 ▾</a><i>|</i>
+        <a href="#" onclick="return false;">网站导航 ▾</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 顶部栏 -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="logo" href="#">
+        <span class="logo-mark">京东</span>
+        <span class="logo-sub">JD.COM</span>
+      </a>
+      <div class="search-wrap">
+        <form class="search" id="searchForm" onsubmit="return false;">
+          <input id="searchInput" type="text" placeholder="搜索 京东商品 / 品牌 / 店铺" />
+          <button type="submit" id="searchBtn">搜索</button>
+        </form>
+        <div class="hot-words" id="hotWords"></div>
+      </div>
+      <div class="top-actions">
+        <button class="cart-btn" id="cartBtn" title="购物车">🛒 我的购物车 <span class="cart-count" id="cartCount">0</span></button>
+        <button class="login-btn" id="loginBtn">登录 / 注册</button>
+        <div class="user-box" id="userBox" hidden>
+          <span class="user-avatar" id="userAvatar">U</span>
+          <span class="user-name" id="userName">用户</span>
+          <button class="logout-btn" id="logoutBtn">退出</button>
+        </div>
+      </div>
+    </div>
+    <!-- 红色分类导航条 -->
+    <nav class="mainnav" id="mainnav" aria-label="商品分类"></nav>
+  </header>
+
+  <!-- 京东式 Hero：左侧分类 + 中间轮播 + 右侧栏 -->
+  <section class="hero">
+    <aside class="cat-menu">
+      <div class="cat-menu-title">全部商品分类</div>
+      <div class="cat-list" id="catNav" aria-label="全部商品分类"></div>
+    </aside>
+
+    <!-- 左侧分类悬停二级菜单（京东经典 flyout） -->
+    <div class="cat-flyout" id="catFlyout" hidden></div>
+
+    <div class="carousel" id="carousel" aria-label="活动轮播">
+      <div class="slides" id="slides"></div>
+      <button class="car-arrow prev" id="carPrev" aria-label="上一张">‹</button>
+      <button class="car-arrow next" id="carNext" aria-label="下一张">›</button>
+      <div class="dots" id="carDots"></div>
+    </div>
+
+    <aside class="hero-side">
+      <div class="side-user">
+        <div class="su-avatar">👤</div>
+        <p class="su-hi">Hi~ 欢迎来到京东！</p>
+        <div class="su-btns">
+          <button class="su-login" id="sideLogin">登录</button>
+          <button class="su-reg" id="sideReg">注册</button>
+        </div>
+      </div>
+      <div class="su-news">
+        <div class="su-news-head"><b>京东快报</b><a href="#" onclick="return false;">更多 ›</a></div>
+        <ul class="su-news-list" id="newsList"></ul>
+      </div>
+      <ul class="side-services">
+        <li>📱 话费</li>
+        <li>✈️ 机票</li>
+        <li>🎮 游戏</li>
+        <li>🎟️ 领券</li>
+        <li>💰 白条</li>
+        <li>🏥 医药</li>
+      </ul>
+      <div class="side-icons">
+        <span>🚚 极速配送</span>
+        <span>🛡️ 正品保障</span>
+        <span>↩️ 7天无理由</span>
+        <span>📞 7×24客服</span>
+      </div>
+    </aside>
+  </section>
+
+  <!-- 京东服务保障条 -->
+  <section class="service-bar">
+    <div class="service-inner">
+      <div class="svc"><span class="svc-ic">🛡️</span><div><b>正品保险</b><i>正品保障 · 假一赔十</i></div></div>
+      <div class="svc"><span class="svc-ic">🏭</span><div><b>多仓直发</b><i>就近发货 · 更快送达</i></div></div>
+      <div class="svc"><span class="svc-ic">🚚</span><div><b>极速配送</b><i>211 限时达 · 次日达</i></div></div>
+      <div class="svc"><span class="svc-ic">↩️</span><div><b>无忧售后</b><i>7 天无理由退换</i></div></div>
+      <div class="svc"><span class="svc-ic">📞</span><div><b>贴心客服</b><i>7×24 小时在线</i></div></div>
+    </div>
+  </section>
+
+  <main class="container">
+    <!-- 秒杀楼层 -->
+    <section class="block flash-block">
+      <div class="block-head flash-head">
+        <h2>⚡ 京东秒杀</h2>
+        <span class="block-sub">整点开抢 · 手慢无</span>
+        <a class="more" href="#" onclick="return false;">更多 ›</a>
+      </div>
+      <div class="flash-grid" id="flashGrid"></div>
+    </section>
+
+    <!-- 热门商品 -->
+    <section class="block">
+      <div class="block-head">
+        <h2 id="prodTitle">🔥 京东热卖</h2>
+        <span class="block-sub" id="prodSub">为你精选的全品类好物</span>
+      </div>
+      <div class="grid" id="productGrid"></div>
+      <p class="empty" id="emptyTip" hidden>没有找到相关商品，换个关键词试试～</p>
+    </section>
+
+    <!-- 促销活动 -->
+    <section class="block">
+      <div class="block-head">
+        <h2>🎉 促销活动</h2>
+        <span class="block-sub">限时福利，错过等一年</span>
+      </div>
+      <div class="promo-grid" id="promoGrid"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>京东 · 综合电商演示首页 ｜ 数据层：本地实现（可一键切换云端数据库/存储）</p>
+    <p class="muted">登录为本地演示会话，仅用于展示，非生产级安全方案。</p>
+  </footer>
+
+  <!-- 登录弹窗 -->
+  <div class="modal-mask" id="loginMask" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-label="登录或注册">
+      <button class="modal-close" id="loginClose" aria-label="关闭">×</button>
+      <div class="modal-tabs">
+        <button class="tab active" data-tab="login" id="tabLogin">登录</button>
+        <button class="tab" data-tab="register" id="tabRegister">注册</button>
+      </div>
+      <form id="authForm" onsubmit="return false;">
+        <label>邮箱
+          <input type="email" id="authEmail" placeholder="you@example.com" required />
+        </label>
+        <label>密码
+          <input type="password" id="authPwd" placeholder="至少 6 位" required minlength="6" />
+        </label>
+        <p class="auth-msg" id="authMsg"></p>
+        <button type="submit" class="submit-btn" id="authSubmit">登录</button>
+      </form>
+      <p class="auth-hint" id="authHint">还没有账号？点击「注册」创建本地演示账号。</p>
+    </div>
+  </div>
+
+  <!-- 商品详情弹层 -->
+  <div class="modal-mask" id="detailMask" hidden>
+    <div class="modal detail-modal" role="dialog" aria-modal="true" aria-label="商品详情">
+      <button class="modal-close" id="detailClose" aria-label="关闭">×</button>
+      <div class="detail-body" id="detailBody"></div>
+    </div>
+  </div>
+
+  <!-- 购物车抽屉 -->
+  <div class="drawer-mask" id="cartMask" hidden>
+    <aside class="drawer" role="dialog" aria-modal="true" aria-label="购物车">
+      <div class="drawer-head">
+        <h3>🛒 购物车</h3>
+        <button class="drawer-close" id="cartClose" aria-label="关闭">×</button>
+      </div>
+      <div class="drawer-items" id="cartItems"></div>
+      <div class="drawer-foot" id="cartFoot"></div>
+    </aside>
+  </div>
+
+  <!-- 结算弹层 -->
+  <div class="modal-mask" id="checkoutMask" hidden>
+    <div class="modal checkout-modal" role="dialog" aria-modal="true" aria-label="提交订单">
+      <button class="modal-close" id="checkoutClose" aria-label="关闭">×</button>
+      <div id="checkoutBody"></div>
+    </div>
+  </div>
+
+  <!-- 提示条 -->
+  <div class="toast" id="toast" hidden></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
